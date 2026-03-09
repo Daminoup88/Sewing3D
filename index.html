@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Seal Plushy Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- User Interface -->
+    <div id="ui-container" class="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl border border-white">
+        <h1 class="text-2xl font-extrabold text-sky-900 mb-2">Seal Plushy</h1>
+        <p class="text-sm text-sky-700 mb-6">Create your adorable baby seal!</p>
+
+        <div class="space-y-5">
+            <!-- Parameter: Overall Chubbiness -->
+            <div>
+                <label class="flex justify-between text-sm font-semibold text-gray-700 mb-1">
+                    <span>Overall chubbiness</span>
+                    <span id="val-chubby" class="text-sky-500">1.0</span>
+                </label>
+                <input type="range" id="chubbiness" min="0.7" max="1.5" step="0.01" value="1.0">
+            </div>
+
+            <!-- Parameter: Belly -->
+            <div>
+                <label class="flex justify-between text-sm font-semibold text-gray-700 mb-1">
+                    <span>Belly size</span>
+                    <span id="val-belly" class="text-sky-500">1.0</span>
+                </label>
+                <input type="range" id="belly" min="0.8" max="1.8" step="0.01" value="1.0">
+            </div>
+
+            <!-- Parameter: Eyes -->
+            <!-- <div>
+                <label class="flex justify-between text-sm font-semibold text-gray-700 mb-1">
+                    <span>Eye size</span>
+                    <span id="val-eyes" class="text-sky-500">1.0</span>
+                </label>
+                <input type="range" id="eyes" min="0.3" max="2.0" step="0.01" value="1.0">
+            </div> -->
+
+            <!-- Parameter: Ears -->
+            <div>
+                <label class="flex justify-between text-sm font-semibold text-gray-700 mb-1">
+                    <span>Little ears</span>
+                    <span id="val-ears" class="text-sky-500">0.5</span>
+                </label>
+                <input type="range" id="ears" min="0" max="2.0" step="0.01" value="0.5">
+            </div>
+
+            <!-- Parameter: Flippers -->
+            <div>
+                <label class="flex justify-between text-sm font-semibold text-gray-700 mb-1">
+                    <span>Flipper size</span>
+                    <span id="val-flippers" class="text-sky-500">1.0</span>
+                </label>
+                <input type="range" id="flippers" min="0.5" max="1.5" step="0.01" value="1.0">
+            </div>
+        </div>
+
+        <hr class="my-6 border-sky-100">
+
+        <button id="download-btn" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Download (.obj)
+        </button>
+        
+        <p class="text-xs text-center text-gray-400 mt-4">Drag to rotate<br>Scroll to zoom</p>
+    </div>
+
+    <!-- 3D Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Loader shown during long operations (CSG union) -->
+    <div id="loader" aria-hidden="true">
+        <div class="loader-box">
+            <div class="loader-spinner" aria-hidden="true"></div>
+            <div class="loader-text">Processing union…</div>
+        </div>
+    </div>
+    <!-- Three.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/OBJExporter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./three-shim.js",
+                "three-csg-ts": "https://unpkg.com/three-csg-ts@3.2.0/lib/esm/index.js"
+            }
+        }
+    </script>
+
+    <!-- external JavaScript -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
